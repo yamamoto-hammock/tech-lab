@@ -1,0 +1,30 @@
+knowledge/ 
+
+# ログ・一時ファイル
+log/
+tmp/
+storage/
+*.log
+
+# エディタ・OS
+.DS_Store
+*.swp
+*.swo
+*.bak
+.idea/
+.vscode/
+
+# 環境変数・秘密情報
+.env
+.env.*
+config/master.key
+config/credentials.yml.enc
+
+# node_modulesやvendor
+node_modules/
+vendor/bundle/
+
+# DBファイル
+*.sqlite3
+db/*.sqlite3
+db/*.sqlite3-journal 
