@@ -1,7 +1,8 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.0.2"
+# gem "rails", "~> 8.0.2"
+gem "rails", path: "../rails"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
@@ -54,6 +55,14 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  # Interactive debugging
+  gem "pry-rails"
+  gem "pry-byebug"
+
+  # Use local Rails subgems for deep debugging
+  gem "activesupport", path: "../rails/activesupport"
+  gem "activemodel",   path: "../rails/activemodel"
+  gem "activerecord",  path: "../rails/activerecord"
 end
 
 group :test do

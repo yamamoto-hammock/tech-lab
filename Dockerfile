@@ -12,14 +12,13 @@ RUN apt-get update -qq && apt-get install -y \
 # 作業ディレクトリを設定
 WORKDIR /app
 
-# Rails 8.0.2をインストール
-RUN gem install rails -v 8.0.2
+# Rails は開発時にローカルパスからインストールするため、ここではスキップ
 
 # アプリケーションのソースコードをコピー
 COPY . .
 
-# 依存関係をインストール
-RUN bundle install
+# Bundler のインストール先を設定（依存関係はコンテナ起動時にインストールする）
+RUN bundle config set path '/usr/local/bundle'
 
 # ポート3000を公開
 EXPOSE 3000
